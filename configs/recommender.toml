@@ -1,0 +1,9 @@
+[ranking]
+seed = 0
+word_weight = 0.50
+lexical_min = 0.10
+semantic_min = 0.36
+hybrid_lexical_weight = 0.25
+rrf_k = 20
+rating_weight = 0.00
+diversity_weight = 0.00

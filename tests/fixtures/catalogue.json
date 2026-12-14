@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "destinations": [
+    {
+      "id": "Q1",
+      "name": "Seabreeze Beach",
+      "state": "Goa",
+      "categories": [
+        " Beach "
+      ],
+      "description": "Sandy shore with sea waves",
+      "latitude": 15,
+      "longitude": 73
+    },
+    {
+      "id": "Q2",
+      "name": "Mountain Falls",
+      "state": "Kerala",
+      "categories": [
+        "waterfall"
+      ],
+      "description": "Forest cascade with a mountain trail",
+      "latitude": 11,
+      "longitude": 76
+    },
+    {
+      "id": "Q3",
+      "name": "Coastal Gallery",
+      "state": "Goa",
+      "categories": [
+        "museum"
+      ],
+      "description": "Maritime museum and navigation exhibit <script>alert(1)</script>"
+    },
+    {
+      "id": "Q4",
+      "name": "Riverbank Museum",
+      "state": "Kerala",
+      "categories": [
+        "museum"
+      ],
+      "description": "Painting gallery and sculpture exhibits"
+    }
+  ]
+}

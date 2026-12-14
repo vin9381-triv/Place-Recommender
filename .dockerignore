@@ -1,0 +1,13 @@
+**
+!pyproject.toml
+!uv.lock
+!src/
+!src/**
+!configs/
+!configs/*.toml
+!configs/*.json
+!data/
+!data/raw/
+!data/raw/wikidata_india.json
+**/__pycache__/
+**/*.egg-info/

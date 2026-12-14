@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Place Recommender · India</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <script defer src="{{ url_for('static', filename='site.js') }}"></script>
+</head>
+<body>
+<header class="bar"><span class="mark" aria-hidden="true">P</span> Place Recommender</header>
+<main>
+  <section class="intro">
+    <p class="country">Explore India</p>
+    <h1>Find your next<br>place to visit.</h1>
+    <p>Describe what you’d like to see. Narrow the results by state, territory or destination type.</p>
+  </section>
+  <form method="post" class="search" id="search">
+    <label for="query">What would you like to see?</label>
+    <input id="query" name="query" type="search" placeholder="A quiet lake surrounded by mountains"
+      value="{{ form.query }}" maxlength="{{ max_query }}">
+    <div class="filters">
+      <div><label for="state">State or territory</label>
+        <select id="state" name="state"><option value="">All regions</option>
+          {% for value in states %}<option {% if form.state == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+        </select>
+      </div>
+      <div><label for="category">Destination type</label>
+        <select id="category" name="category"><option value="">All types</option>
+          {% for value in categories %}<option value="{{ value }}" {% if form.category == value %}selected{% endif %}>{{ value|title }}</option>{% endfor %}
+        </select>
+      </div>
+      <div><label for="model">Search model</label>
+        {% set labels = {'legacy': 'Legacy baseline', 'word': 'Word TF-IDF', 'char': 'Character TF-IDF', 'lexical': 'Lexical', 'semantic': 'Semantic', 'hybrid': 'Hybrid'} %}
+        <select id="model" name="model">
+          {% for model in models %}<option value="{{ model }}" {% if form.model == model %}selected{% endif %}>{{ labels[model] }}</option>{% endfor %}
+        </select>
+      </div>
+      <div><label for="limit">Results</label>
+        <input id="limit" name="limit" type="number" min="1" max="{{ max_results }}" value="{{ form.limit }}" required>
+      </div>
+    </div>
+    <button type="submit" {% if not models %}disabled{% endif %}>Find destinations <span aria-hidden="true">↗</span></button>
+    <span id="search-status" role="status"></span>
+  </form>
+  {% if error %}
+    <p class="notice" role="alert">{{ error }}</p>
+  {% elif submitted %}
+    <section aria-labelledby="results-heading" class="results">
+      <h2 id="results-heading">{{ results|length }} {{ 'destination' if results|length == 1 else 'destinations' }}</h2>
+      {% if not results %}<p class="notice">No destinations match this search. Try different terms or broaden the filters.</p>{% endif %}
+      <div class="grid">
+      {% for place in results %}
+        <article class="card">
+          <p class="region">{{ place.state }}</p>
+          <h3>{{ place.name }}</h3>
+          {% if place.categories %}<p class="type">{{ place.categories|join(' · ')|title }}</p>{% endif %}
+          <p>{{ place.description or 'No source description available.' }}</p>
+          {% if place.rating is not none %}<p>Rating {{ place.rating }} / 5</p>{% endif %}
+          <details>
+            <summary>Why this result?</summary>
+            {% if place.evidence.browse %}<p>Alphabetical browse result.</p>{% endif %}
+            {% if 'legacy_cluster' in place.evidence %}<p>This destination shares the query’s TF-IDF cluster.</p>{% endif %}
+            {% if place.evidence.matched_words %}<p>Matched terms: {{ place.evidence.matched_words|join(', ') }}.</p>{% endif %}
+            {% if 'lexical_cosine' in place.evidence %}<p>Lexical cosine {{ '%.3f'|format(place.evidence.lexical_cosine) }}</p>{% endif %}
+            {% if 'semantic_cosine' in place.evidence %}<p>Semantic cosine {{ '%.3f'|format(place.evidence.semantic_cosine) }}</p>{% endif %}
+            {% if place.evidence.ranking_method %}<p>Combined using {{ place.evidence.ranking_method }}.</p>{% endif %}
+          </details>
+          {% for source in place.source_urls %}
+            {% if source.startswith('https://www.wikidata.org/wiki/Q') %}
+              <a href="{{ source }}" rel="noreferrer">View Wikidata source ↗</a>
+            {% endif %}
+          {% endfor %}
+        </article>
+      {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</main>
+<footer>Destination data from Wikidata · CC0</footer>
+</body>
+</html>
