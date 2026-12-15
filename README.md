@@ -22,11 +22,18 @@ To refresh the catalogue from the live service, run `uv run --locked place colle
 
 ### Optional semantic and hybrid search
 
-After preparation, build a semantic index with the pinned MiniLM weights. The first download needs internet access. Later builds can omit `--download` when the model is cached.
+After preparation, build the index with the pinned MiniLM weights. The first download needs internet access. Later builds can omit `--download` when the model is cached.
 
 ```bash
 uv run --locked --extra semantic place train --semantic --download
+```
+
+Start one of the following modes. Stop any running server on port 8000 before switching.
+
+```bash
 uv run --locked --extra semantic place serve --model semantic
+# Or start hybrid retrieval using the same index:
+uv run --locked --extra semantic place serve --model hybrid
 ```
 
 ### API and local verification
